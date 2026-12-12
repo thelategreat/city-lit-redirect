@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "City Lit Redirect",
+  "version": "1.0.0",
+  "description": "Open Bookshop.org book links in Chicago's City Lit Books catalog.",
+  "permissions": ["declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["https://bookshop.org/*", "https://www.bookshop.org/*"],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "book_links", "enabled": true, "path": "rules.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://bookshop.org/p/books/*",
+        "https://www.bookshop.org/p/books/*",
+        "https://bookshop.org/books/*",
+        "https://www.bookshop.org/books/*",
+        "https://bookshop.org/a/*",
+        "https://www.bookshop.org/a/*"
+      ],
+      "js": ["redirect.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
